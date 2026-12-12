@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#123d32"><meta name="description" content="Private, cloud-synced Salah Qadha tracker with reports and backups.">
+  <link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
+  <title>Salah Qadha Tracker</title>
+</head>
+<body>
+<header class="topbar"><div><div class="eyebrow">PERSONAL WORSHIP JOURNAL</div><h1>سَلاَة · Salah Qadha</h1></div><button id="signOut" class="ghost hidden">Sign out</button></header>
+<main>
+  <section id="setup" class="panel auth-panel">
+    <h2>Your private tracker</h2><p class="muted">Sign in or create an account. Each account has its own private records.</p>
+    <label>Email<input id="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+    <label>Password<input id="password" type="password" autocomplete="current-password" placeholder="At least 6 characters"></label>
+    <div class="actions"><button id="signIn">Sign in</button><button id="register" class="secondary">Create account</button></div>
+    <p id="authMessage" class="message" role="status"></p>
+    <p class="tiny">Your data is stored in your own cloud account after Firebase is configured by the app owner. Offline changes sync when you reconnect.</p>
+  </section>
+
+  <div id="app" class="hidden">
+    <section class="hero panel">
+      <div class="hero-head"><div><div class="eyebrow">YOUR QADHA JOURNEY</div><div class="muted small" id="welcome">Your progress, one prayer at a time</div></div><span class="sync" id="syncStatus">● Connecting</span></div>
+      <div class="hero-stats"><div><div class="muted small">REMAINING</div><div class="big-number" id="remaining">9,125</div></div><div class="done-stat"><div class="muted small">COMPLETED</div><div class="stat-number" id="completed">0</div></div></div>
+      <div class="progress-track"><div id="progressBar"></div></div><div class="progress-caption"><span id="percent">0% completed</span><span id="total">Opening total: 9,125</span></div>
+    </section>
+
+    <section class="panel"><div class="section-head"><div><div class="eyebrow">RECORD YOUR PROGRESS</div><h2>Prayer-by-prayer tracker</h2></div></div>
+      <div id="prayerCards" class="prayer-grid"></div>
+      <div class="entry-box"><label>Selected prayer <select id="prayerSelect"><option>Fajr</option><option>Dhuhr</option><option>Asr</option><option>Maghrib</option><option>Isha</option></select></label>
+        <label>Number completed <input id="amount" type="number" min="1" step="1" value="1" inputmode="numeric"></label>
+        <label>Date completed <input id="entryDate" type="date"></label>
+        <button id="addEntry" class="full">＋ Save completed Qadha</button><p id="entryMessage" class="message" role="status"></p>
+      </div>
+    </section>
+
+    <section class="panel"><div class="section-head"><div><div class="eyebrow">YOUR STATISTICS</div><h2>Reports</h2></div></div>
+      <div class="report-tabs" id="reportTabs"><button data-period="day" class="active">Day</button><button data-period="week">Week</button><button data-period="month">Month</button><button data-period="year">Year</button><button data-period="all">All time</button><button data-period="custom">Custom</button></div>
+      <div id="customDates" class="date-range hidden"><label>From<input type="date" id="fromDate"></label><label>To<input type="date" id="toDate"></label></div>
+      <div class="report-summary"><div><div class="muted small" id="reportLabel">Today</div><div class="big-number" id="reportTotal">0</div><div class="muted small">Qadha completed</div></div><div class="report-average"><div class="muted small">DAILY AVERAGE</div><strong id="reportAverage">0</strong></div></div>
+      <div id="reportBreakdown" class="breakdown"></div>
+      <div class="section-head compact"><h3>Activity history</h3><span class="muted tiny" id="historyCount"></span></div><div id="history" class="history"></div>
+    </section>
+
+    <section class="panel"><div class="section-head"><div><div class="eyebrow">SETUP & DATA SAFETY</div><h2>Account & backups</h2></div></div>
+      <div class="opening-note"><strong>Opening balance</strong><p class="muted small">Allocate your starting 9,125 Qadha prayers across the five prayers. The five numbers must add up to your opening balance. You can set this once and adjust it later with a recorded correction.</p>
+        <label>Total opening balance<input id="openingTotal" type="number" min="0" step="1" value="9125"></label>
+        <div class="opening-grid" id="openingInputs"></div><button id="saveOpening" class="secondary full">Save opening balance</button><p id="openingMessage" class="message"></p>
+      </div>
+      <div class="backup-actions"><button id="exportJson" class="secondary">Download full backup (JSON)</button><button id="exportCsv" class="secondary">Download activity (CSV)</button><label class="file-button">Restore JSON backup<input type="file" id="importJson" accept="application/json"></label></div>
+      <p class="tiny muted">Keep your own backup copies in more than one safe place. Cloud storage is not a promise of permanent preservation; independent backups protect against account loss, accidental deletion and service failure.</p>
+    </section>
+    <footer>May Allah accept your efforts. Keep your records sincere, steady and private.</footer>
+  </div>
+</main>
+<script type="module" src="app.js"></script>
+</body></html>
